@@ -13,9 +13,8 @@ nav_order: 3
 
 {% include bib_search.liquid %}
 
-Each study starts from a claim people repeat and checks whether it holds. None of them is peer-reviewed yet. When one comes out, the paper, code and data links go here.
-
-A few grew out of my own projects. Where that's the case, the project button takes you to the working system behind the study.
+Studies are based on an assertion and assess whether this is true. None of these studies have been peer-reviewed. Once a study is completed, information (including code and data) can be found here.
+Some studies originated from my work. For these studies, clicking on the ‘project’ button will lead you to the system which supports the study.
 
 <div class="publications">
 

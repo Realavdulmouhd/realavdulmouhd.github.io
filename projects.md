@@ -8,7 +8,7 @@ nav_order: 4
 horizontal: false
 ---
 
-Some of these are research systems, others are full apps people can use. Each one has its own page with the whole story, and the code is on GitHub. The numbers come straight from each project's repository.
+Some of these tools are research tools whilst others are applications. Each tool has a web-page describing it and the code is available on GitHub. Data used comes from each project’s GitHub repository.
 
 ## Security & AI Research
 
@@ -21,14 +21,18 @@ Some of these are research systems, others are full apps people can use. Each on
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 
-{% include figure.liquid loading="lazy" path="assets/img/projects/sentinelai.png" class="img-fluid rounded z-depth-1" alt="SentinelAI pipeline: packets go through a C++ decoder and flow table, then a calibrated model that raises alerts with SHAP explanations" %}
+{% include figure.liquid loading="lazy" path="assets/img/projects/sentinelai.png" class="img-fluid rounded z-depth-1" alt="SentinelAI pipeline: packets are decoded (using C++)  and passed through a flow-table, then a calibrated model produces alerts (with SHAP-based explanations) for SentinelAI" %}
 
-Most intrusion detectors look great on the dataset they were trained on and fall apart on a real network. I built SentinelAI to measure that gap instead of hiding it.
+Most intrusion detection tools perform well on the data that they were trained on but do not work well on an actual network. Instead of concealing this problem, I developed SentinelAI.
 
-- Logistic regression, random forest and LightGBM baselines on CSE-CIC-IDS2018, with isotonic calibration and thresholds picked on validation data only.
-- Time-blocked and held-out-day splits, so no test day leaks into training.
-- Scores turn into detection events with a severity policy and TreeSHAP explanations, which an analyst reviews in a console backed by SQLite.
-- A C++ packet decoder for Ethernet, VLAN, IPv4, IPv6, TCP, UDP and ICMP, with a PCAP/PCAPNG reader and a flow table. It's fuzzed and built with sanitizers in CI.
+
+• Logistic regression, random forest and LightGBM models (for CSE-CIC-IDS2018) – isotonic calibration and thresholds are determined using only validation data.
+
+• Data is split by time and ‘held out’ for a day – therefore test data does not leak into the training data.
+
+• Detection events (with a policy to determine event severity) and TreeSHAP explanations are produced from model scores. An analyst analyses these using a SQLite-supported web-console.
+
+• A C++ Ethernet, VLAN, IPv4, IPv6, TCP, UDP and ICMP packet decoder (with PCAP/PCAPNG support) and flow table is used. Code is fuzzed and compiled (with sanitizers) as part of Continuous Integration.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://portfolio.asuleiman.com/SentinelAI/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/SentinelAI">Code</a>
@@ -46,13 +50,13 @@ Most intrusion detectors look great on the dataset they were trained on and fall
 
 {% include figure.liquid loading="lazy" path="assets/img/projects/qazaqshield.webp" class="img-fluid rounded z-depth-1" alt="QazaqShield analyst workspace overview, dark theme, with demo data" %}
 
-QazaqShield checks messages and links for phishing, fraud and social engineering. It reads Kazakh, Russian and English, and the mixed Kazakh-Russian that people really write. Every check comes back with a risk level, the evidence behind it and what to do next.
+QazaqShield analyses e-mails and web-links to detect phishing, fraudulent and social engineering attacks. QazaqShield can analyse Kazakh, Russian and English (as well as a combination of Kazakh and Russian) – as people actually use them. For each analysed item QazaqShield provides an assessment of its risk, information to support this assessment and recommendations.
 
-- On scam templates written after the rules were frozen, it caught **293 of 336**.
-- 19 tactic rules, each mapped to MITRE ATT&CK.
-- It sees through zero-width and bidi characters, mixed scripts, Latin look-alikes hidden in Cyrillic words, and s p a c e d letters.
-- Links get static checks for homographs, IDN tricks and look-alike domains, without ever being opened.
-- Analysts get cases, STIX 2.1 export, ATT&CK Navigator layers and an audit log. Kept messages are encrypted and deleted after 30 days.
+- **293 out of 336** scam ‘templates’ (developed following freezing of the rules) were identified.
+- 19 rules (associated with MITRE ATT&CK) are used.
+- QazaqShield recognises zero-width and bi-directional characters, multi-script text and Latin characters embedded within Cyrillic text as well as spaced letters.
+- Web-links undergo analysis (without being opened) for homograph, IDN and similar domain names.
+- Analysts can export information (in STIX 2.1 format) and create layers for ATT&CK Navigator. Encrypted information is deleted 30 days after analysis.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://portfolio.asuleiman.com/QazaqShield-AI/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/QazaqShield-AI">Code</a>
@@ -69,12 +73,12 @@ QazaqShield checks messages and links for phishing, fraud and social engineering
 
 {% include figure.liquid loading="lazy" path="assets/img/projects/wormlab.webp" class="img-fluid rounded z-depth-1" alt="WormLab map of a simulated outbreak that started at chalk, with the waiting period switched on" %}
 
-Pick an npm package, pretend its owner's account got stolen, and watch how far a worm could travel through the real dependency graph. Then switch on a defence and run the same outbreak again.
+Select an npm package and assume that the owners’ account has been stolen. Observe how far a worm can propagate across the npm dependency graph. Then enable a defence and re-run the worm.
 
-- The graph holds 21,637 real npm packages.
-- Each case runs 2,000 times for four defences: a 24-hour waiting period, lockfiles, trusted publishing, and install scripts turned off.
-- Starting from chalk, the worm reaches 1,423 packages with no defences and 25 with all four on.
-- I checked it against the two real npm worms that have public counts, and the docs say where the model is wrong.
+- There are 21,637 npm packages within the graph.
+- Each experiment is repeated 2,000 times for 4 different defences (24hrs, lock files, trusted publishing and disabled install scripts).
+- Starting from ‘chalk’, 1,423 packages can be reached without any defences being enabled and only 25 with all 4 defences enabled.
+- I analysed this against 2 actual npm worms (with publicly available statistics) and the documentation indicates where our model differs.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://portfolio.asuleiman.com/wormlab/about/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/wormlab">Code</a>
@@ -83,7 +87,7 @@ Pick an npm package, pretend its owner's account got stolen, and watch how far a
 
 ### AegisEye: Face, Eye and Voice Access Control
 
-**2026 · Biometric Security**
+**2023 · Biometric Security**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Computer Vision](https://img.shields.io/badge/Computer_Vision-333333?style=flat-square)
@@ -91,7 +95,7 @@ Pick an npm package, pretend its owner's account got stolen, and watch how far a
 
 {% include figure.liquid loading="lazy" path="assets/img/projects/aegiseye.png" class="img-fluid rounded z-depth-1" alt="AegisEye: face, eye and voice checks under one scanner line" %}
 
-AegisEye weighs face, eye and voice evidence together, so one spoofed signal isn't enough to get in. The web front end shows a live scanner line while it checks each factor.
+AegisEye analyses face, eye and voice information. A single faked signal will not allow someone to access a system. Whilst analysing these data, a scanning line is displayed on a web page.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://aegiseye.asuleiman.com/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/AegisEye">Code</a>
@@ -106,9 +110,9 @@ AegisEye weighs face, eye and voice evidence together, so one spoofed signal isn
 ![Federated Learning](https://img.shields.io/badge/Federated_Learning-333333?style=flat-square)
 ![Privacy](https://img.shields.io/badge/Privacy-176B5B?style=flat-square)
 
-FederatedGuard trains a model across separate clients without ever pulling their raw data into one place. I looked at local updates, aggregation and uneven data across clients, and at what you give up in accuracy and bandwidth to keep the data private.
+FederatedGuard learns a model using information from multiple clients – without bringing that information together. I analysed information and data (and differences in data) across clients, and considered what is lost in terms of both accuracy and network usage in order to maintain data privacy.
 
-**Focus:** Distributed training, federated optimization and privacy-aware ML.
+**Focus:** Distributed learning and federated learning; privacy aware machine learning.
 
 ---
 
@@ -120,9 +124,9 @@ FederatedGuard trains a model across separate clients without ever pulling their
 ![LLM Security](https://img.shields.io/badge/LLM_Security-333333?style=flat-square)
 ![Red Teaming](https://img.shields.io/badge/Red_Teaming-176B5B?style=flat-square)
 
-PromptShield turns hostile and misleading prompts into repeatable test cases, so I can see how a language model handles instruction overrides, injected context and unsafe requests, and run the same tests again after a change.
+PromptShield converts malicious and incorrect prompts into test examples. I can then analyse how a language model deals with overriding prompts, added information and unsafe requests. The same tests can be re-run following changes to the model.
 
-**Focus:** Prompt injection, model evaluation and adversarial testing.
+**Focus:** PPrompt injection; model and adversarial testing.
 
 ---
 
@@ -134,9 +138,9 @@ PromptShield turns hostile and misleading prompts into repeatable test cases, so
 ![Static Analysis](https://img.shields.io/badge/Static_Analysis-333333?style=flat-square)
 ![Explainable AI](https://img.shields.io/badge/Explainable_AI-176B5B?style=flat-square)
 
-MalwareMind classifies suspicious executables using only what you can pull out of them without running them. Feature attribution shows which parts of the file pushed each decision, so a person can check it.
+MalwareMind analyses executable files (without executing them) to determine whether they are suspicious. Feature-based analysis identifies which sections of an executable contributed to a particular decision – enabling a person to review these decisions.
 
-**Focus:** Executable analysis, classification and explainability.
+**Focus:** Executable analysis, and classification; explainable AI.
 
 ---
 
@@ -148,9 +152,9 @@ MalwareMind classifies suspicious executables using only what you can pull out o
 ![Audio ML](https://img.shields.io/badge/Audio_ML-333333?style=flat-square)
 ![Signal Processing](https://img.shields.io/badge/Signal_Processing-176B5B?style=flat-square)
 
-VoiceTrust AI looks for the acoustic differences between recorded speech and generated audio, using signal-processing features to tell a real voice from a fake one.
+VoiceTrust AI analyses both real and synthetically generated voices to identify differences between them. Signal processing features are used to distinguish real and fake voices
 
-**Focus:** Audio features, synthetic speech detection and classifier evaluation.
+**Focus:** Audio features; synthetic voice and classifier analysis.
 
 ---
 
@@ -158,7 +162,7 @@ VoiceTrust AI looks for the acoustic differences between recorded speech and gen
 
 ### QalaAir: Air-Quality Forecasts for Almaty
 
-**2026 · Data & Forecasting**
+**2025-26 · Data & Forecasting**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_+_PostGIS-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -166,13 +170,13 @@ VoiceTrust AI looks for the acoustic differences between recorded speech and gen
 
 {% include figure.liquid loading="lazy" path="assets/img/projects/qalaair.webp" class="img-fluid rounded z-depth-1" alt="QalaAir home page with the PM2.5 reading at the Almaty reference monitor" %}
 
-QalaAir collects PM2.5 from one reference monitor and 36 low-cost sensors in Almaty, plus NOAA weather, and keeps every raw value with its source. It forecasts daily PM2.5 one to three days ahead.
+QalaAir gathers PM2.5 information (from 1 ‘reference’ and 36 ‘low-cost’ sensors) in Almaty, as well as NOAA meteorological information. All data is stored with its origin. QalaAir provides 1-3 day-ahead PM2.5 forecasts.
 
-- Seven models, one picked per lead time on validation data: ridge at 24 hours, random forest at 48 and 72.
-- It beats a persistence forecast by 8.8%, 23.0% and 19.9% at one, two and three days.
-- Forecasts come with 80% conformal intervals, checked over 16 months.
-- Quality rules and fault-day detection catch failing sensors. Nothing gets filled in, and the API refuses to forecast from stale data.
-- The whole site works in English, Russian and Kazakh, in light and dark.
+- Seven different models (one model selected for each lead-time from validated data) are used – ridge (24h), random forest (48h and 72h).
+- QalaAir outperforms a persistence model by 8.8%, 23.0% and 19.9% for 1, 2 and 3 day forecasts respectively.
+- 80% ‘conformal’ prediction intervals accompany the forecasts (data has been analysed for 16 months).
+- Quality and ‘faulty day’ procedures identify non-working sensors. No data is imputed and the QalaAir API will not produce forecasts from old data.
+- The QalaAir web-site is available in English, Russian and Kazakh – both in light and dark modes.
 
 {% include figure.liquid loading="lazy" path="assets/img/projects/qalaair-forecast.webp" class="img-fluid rounded z-depth-1" alt="QalaAir forecast, history, dark mode, mobile and Kazakh views" %}
 
@@ -183,7 +187,7 @@ QalaAir collects PM2.5 from one reference monitor and 36 low-cost sensors in Alm
 
 ### Allo: Offline Qur'an Recitation and Hifz
 
-**2026 · Mobile & Web App**
+**Mobile & Web App**
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Offline First](https://img.shields.io/badge/Offline_First-333333?style=flat-square)
@@ -200,7 +204,7 @@ Allo is a free Qur'an recitation and hifz app that works offline and follows you
 
 ### KanoLife: Browser-Based Life Simulation
 
-**December 2025 · Full-Stack Engineering**
+**Full-Stack Engineering**
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
@@ -222,7 +226,7 @@ The hard part is keeping state consistent. When someone buys an item, accepts a 
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-333333?style=flat-square)
 
-AegisHand AI lets you control a computer with hand gestures through a webcam, and it's built around permission and safety. A gesture has to hold for three frames before it does anything, risky actions are blocked in safe mode, and an emergency stop gives control back at once.
+AegisHand enables users to control their computer (via a webcam) using hand movements. Three consecutive frames of a hand movement are required before AegisHand performs an action. Risky operations are restricted in ‘safe’ mode and an ‘emergency stop’ returns control to the user immediately.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://portfolio.asuleiman.com/aegishand-ai/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/aegishand-ai">Code</a>
@@ -237,7 +241,7 @@ AegisHand AI lets you control a computer with hand gestures through a webcam, an
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 
-A voice-first assistant with local speech recognition, conversation memory and AI replies in eight target languages, including Hausa, Arabic, Kazakh and Russian. Audio, language understanding, memory and replies are separate parts, so I can test or swap each one alone. It's careful with permissions and with people's recorded audio.
+An ‘voice-first’ assistant provides localised speech recognition, and stores information relating to conversations. AI-generated responses are available in 8 languages (including Hausa, Arabic, Kazakh and Russian). Audio, speech analysis, conversation information and responses can all be individually analysed and replaced. Appropriate permissions and an individual’s audio information are both carefully managed.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://portfolio.asuleiman.com/AI-VoiceForge/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/AI-VoiceForge">Code</a>
@@ -251,7 +255,7 @@ A voice-first assistant with local speech recognition, conversation memory and A
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
 
-A credit book for small shops. It keeps track of who owes what and sends customers a WhatsApp reminder when it's time to pay.
+A credit management tool for small businesses records who owes what and sends a WhatsApp message to customers to remind them to make payments.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://portfolio.asuleiman.com/RemindAm/">See the project</a>
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd/RemindAm">Code</a>
@@ -266,22 +270,22 @@ A credit book for small shops. It keeps track of who owes what and sends custome
 ![Face Recognition](https://img.shields.io/badge/Face_Recognition-333333?style=flat-square)
 ![Computer Vision](https://img.shields.io/badge/Computer_Vision-176B5B?style=flat-square)
 
-Face detection, feature representation and identity matching. I compared visual features across images and looked at how moving the match threshold trades false matches against missed ones.
+Face detection, feature representation and identity matching. I analysed features from a range of images and examined how changing the matching criterion affects the numbers of false and missed matches.
 
-**Focus:** Image preprocessing, biometric matching and recognition accuracy.
+**Focus:** Image pre-processing; biometric and recognition analysis.
 
 ---
 
 ### Live GitHub Profile Card
 
-**2026 · Automation**
+**Automation**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 {% include figure.liquid loading="lazy" path="assets/img/projects/profile-card.webp" class="img-fluid rounded z-depth-1" alt="My GitHub profile card: an ASCII portrait with weekly stats" %}
 
-My GitHub profile redraws itself every morning: an animated ASCII portrait, a scanner line and my stats for the week, pulled from the GitHub API and published with signed commits.
+My GitHub profile is re-generated each morning – including an animated ‘ASCII’ picture, a scanning line and weekly statistics (from the GitHub API) – and is published using signed commits.
 
 <a class="btn btn-sm z-depth-0" role="button" href="https://github.com/Realavdulmouhd">See it on GitHub</a>
 
