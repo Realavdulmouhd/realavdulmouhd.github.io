@@ -122,14 +122,20 @@ cv:
       - 'Overall grade: 98.17% – the best ever achieved at the school.'
       - 100% in Computer Science each year and A1 in Computer Studies.
       icon: cap
-    Research:
+        Research:
     - title: Realistic assessment of ML-based intrusion detection
+      status: In progress
       url: https://portfolio.asuleiman.com/SentinelAI/
     - title: Can LLMs safely triage static analysis alerts?
+      status: In progress
     - title: Security of AI-generated payment and login code.
+      status: In progress
     - title: Prompt injection against a small ‘tool-using’ agent.
+      status: In progress
     - title: Static security assessment of Nigerian fintech mobile apps.
+      status: In progress
     - title: Reproducibility assessment of papers on vulnerability detection.
+      status: In progress
     - title: Impact of AI on students’ learning and academic performance (Higher Education).
       status: February 2026
       note: Lead author (together with 4 classmates) – AlmaU – Research Design module.
