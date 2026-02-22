@@ -18,7 +18,7 @@ description: The web version of my CV, with the full PDF to download.
       <dl class="cvx-facts">
         <dt>Position</dt><dd>{{ cv.position_line }}</dd>
         <dt>Institution</dt><dd>{{ cv.institution }}</dd>
-        <dt>Location</dt><dd>{{ cv.address.city }}, {{ cv.address.region }}</dd>
+        <dt>Location</dt><dd>{% if cv.address.place %}{{ cv.address.place }}{% else %}{{ cv.address.city }}, {{ cv.address.region }}{% endif %}</dd>
         <dt>Email</dt><dd><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></dd>
         <dt>Website</dt><dd><a href="{{ cv.website }}">{{ cv.website | remove: 'https://' }}</a></dd>
         <dt>ORCID</dt><dd><a href="https://orcid.org/{{ cv.orcid }}">{{ cv.orcid }}</a></dd>
