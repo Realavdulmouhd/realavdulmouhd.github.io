@@ -11,13 +11,13 @@ last_name: Suleiman
 navbar_title: Abdulrahman Suleiman
 nav_title: Abdulrahman Suleiman
 
-email: s.abdurrahman6666@gmail.com
+email: abdul@asuleiman.com
 lang: en
 
 description: >-
-  Abdulrahman Suleiman is a software engineer and independent
-  researcher working on AI security, adversarial machine learning,
-  secure software systems, and automated program analysis.
+  Abdulrahman Suleiman works on AI security and software engineering:
+  intrusion detection, scam detection in Kazakh, Russian and English,
+  supply-chain security and penetration testing. Based in Almaty.
 
 keywords: >-
   software engineering, AI security, adversarial machine learning,
@@ -25,10 +25,11 @@ keywords: >-
 
 footer_text: ""
 
-url: https://asuleiman.com
+url: https://portfolio.asuleiman.com
 baseurl: ""
 
-icon: "as-favicon.svg"
+icon: "a-favicon.svg"
+apple_touch_icon: "/assets/img/a-touch-icon.png"
 last_updated: false
 back_to_top: true
 
@@ -54,7 +55,7 @@ al_folio:
 
   features:
     cv:
-      enabled: false
+      enabled: true
     distill:
       enabled: false
 
@@ -78,16 +79,17 @@ profile:
   image: prof_pic.jpg
   image_circular: true
   more_info: >-
+    <p>AI Security Researcher</p>
     <p>Software Engineer</p>
-    <p>Independent Researcher</p>
-    <p>AI Security &amp; Systems Architecture</p>
+    <p>BSc Software Engineering, AlmaU</p>
+    <p>Almaty, Kazakhstan</p>
 
 # ============================================================
 # Social and research identifiers
 # ============================================================
 
 socials:
-  email: s.abdurrahman6666@gmail.com
+  email: abdul@asuleiman.com
   github: Realavdulmouhd
   linkedin: realavdulmouhd-abdulrahman-suleiman
   orcid: 0009-0008-8213-2555
@@ -126,7 +128,7 @@ enable_medium_zoom: false
 enable_progressbar: false
 
 enable_navbar_social: false
-enable_publication_thumbnails: false
+enable_publication_thumbnails: true
 enable_video_embedding: false
 
 enable_google_analytics: false
@@ -172,6 +174,7 @@ include:
   - about.md
   - projects.md
   - repositories.md
+  - cv.html
 
 keep_files:
   - CNAME

@@ -1,0 +1,333 @@
+# My CV, shown at /cv/. The PDF lives in assets/pdf/.
+cv:
+  name: Abdulrahman Suleiman
+  label: AI Security Research & Software Engineering
+  email: abdul@asuleiman.com
+  address:
+    city: Almaty
+    region: Kazakhstan
+  website: https://portfolio.asuleiman.com
+  position_line: AI Security Researcher & Software Engineer
+  institution: Almaty Management University (AlmaU)
+  orcid: 0009-0008-8213-2555
+  updated: December 2026
+  summary: 'I work on two sides of the same problem: keeping AI systems secure, and using machine learning to defend networks and people. Since 2022 I''ve tested networks, web apps and APIs for financial and enterprise clients, worked on security checks for state IT systems at NITDA, and shipped software for clients in the US and elsewhere. I study Software Engineering at AlmaU on a Kazakhstan Government Scholarship.'
+  sections:
+    Experience:
+    - company: NITDA, National Information Technology Development Agency
+      position: Information Security & Risk Analyst (Internship)
+      dates: Apr 2024 – Dec 2024
+      place: Abuja, on-site
+      summary: Security testing and compliance checks for state-owned IT services and infrastructure in the NITDA cyber unit.
+      highlights:
+      - Ran vulnerability assessments and penetration tests with Nmap, OpenVAS, Nessus and Burp Suite.
+      - Ranked findings by CVSS score, exploit likelihood and asset value, and wrote fix guides for each agency's IT team.
+      - Checked systems against the NDPA 2023 and the NIST Cybersecurity Framework, which fed into Data Protection Impact Assessments.
+      - Reviewed access controls and flagged excess privileges, dormant accounts and missing MFA.
+      - Helped write incident response procedures for threat detection, containment and audits.
+      icon: shield
+    - company: Nigerian Television Authority (NTA)
+      position: Broadcast Engineering Intern, Polytechnic SIWES (Computer Engineering)
+      dates: 2021 – 2022
+      place: Zamfara State
+      summary: Industrial training on the engineering side of a state broadcast station. NTA recognized me as one of two outstanding students from my polytechnic.
+      highlights:
+      - Worked on live streams and outside broadcasts from the Zamfara State Government House, from setup to sign-off.
+      - Set up and ran cameras, audio, encoders and links for live and recorded programmes.
+      - Helped maintain studio, transmission and computer equipment, and traced faults with the station engineers.
+      - Supported the station's IT and networking work alongside the broadcast engineers.
+      icon: broadcast
+    - company: Freelance, US and international clients
+      position: Full-Stack Software Engineer
+      dates: 2022 – present
+      place: Remote
+      summary: I build and ship web products for clients, from the database to the front end, with security built into the login and API layers.
+      highlights:
+      - Built web apps in React, TypeScript and Node.js and cut page load time by 35%.
+      - Wrote REST APIs in Python (Django) and Node.js/Express with OAuth2 and JWT login.
+      - Designed and tuned PostgreSQL, MySQL and MongoDB databases for heavy traffic.
+      - Set up file and media storage on Cloudflare R2 and AWS S3.
+      - Tested every service with unit, integration and performance tests before release.
+      icon: code
+    - company: Digital Encode Limited, Lagos
+      position: VAPT Consultant (Contract)
+      dates: Jun 2022 – Aug 2024
+      place: Remote
+      summary: Tested networks, web apps and APIs for financial and enterprise clients over dedicated VPN links, and checked every result myself before reporting it.
+      highlights:
+      - Found and documented serious flaws, including BOLA, SQL injection, weak TLS and broken cloud and IAM authentication, with proof-of-concept steps teams could reproduce.
+      - Mapped findings to OWASP Top 10, PCI DSS and ISO/IEC 27001 and scored each with CVSS v3.1.
+      - Wrote executive summaries for managers and remediation playbooks for engineers and the SOC.
+      - Retested fixes in test and production so clients could get regulatory sign-off.
+      - Supported GRC reviews under the Central Bank of Nigeria's cybersecurity guidelines and the NDPA 2023.
+      icon: target
+    - company: Izycom Consults Ltd, Abuja
+      position: Junior Cybersecurity & VAPT Analyst (Part-time)
+      dates: Jan 2024 – Nov 2024
+      place: Remote
+      summary: Security tests and health checks for small businesses and non-profits.
+      highlights:
+      - Ran web and virtual penetration tests with Nmap, Burp Suite and open-source tools.
+      - Delivered SME Security Health Checks and Cyber Defence 360 reviews of Microsoft 365, Google Workspace, email security (SPF, DKIM, DMARC) and Active Directory permissions.
+      - Ran spear-phishing simulations, trained staff afterwards and followed up 90 days later.
+      - Collected risk and incident data for IZYGRC's NDPA 2023 and ISO/IEC 27001 work.
+      icon: lock
+    - company: Chigari Foundation, NITDA-Chigari collaboration
+      position: Data & Accountability Clerk (LGA level)
+      dates: Jul 2025
+      place: Zamfara State
+      summary: NITDA officially shared my details with the Chigari Foundation from its pool of trained digital talent, and the foundation took me on for my local government area.
+      highlights:
+      - Collected, checked and reported project data for my LGA, digitally and on time.
+      - Kept clear records so the foundation and NITDA could account for activity on the ground.
+      icon: clipboard
+    - company: Public health field campaigns
+      position: Field Supervisor & Technician, Malaria Net Distribution and Polio Immunization
+      dates: 2023 – 2025
+      place: Zamfara State
+      summary: National Malaria Elimination Programme net campaigns with the Nigerian Red Cross Society, Catholic Relief Services and Global Fund partners, and USAID-supported polio rounds. My contract was renewed every season.
+      highlights:
+      - Supervised house-to-house distribution of insecticide-treated nets.
+      - Coordinated distributors and vaccination teams, their daily routes, stock and handovers.
+      - Collected field data with KoboCollect and checked my teams' submissions before they went up.
+      - Tracked missed households for follow-up and kept accurate records of nets and doses for each ward.
+      icon: health
+    Education:
+    - institution: Almaty Management University (AlmaU)
+      area: Software Engineering
+      degree: BSc
+      dates: 2025 – 2028
+      place: Almaty, Kazakhstan
+      highlights:
+      - Kazakhstan Government Scholarship
+      icon: cap
+    - institution: WorldQuant University
+      area: Financial Engineering
+      degree: MSc
+      dates: From Feb 2027
+      place: Online
+      icon: cap
+    - institution: Baze University, IDEAS Programme
+      area: Software Engineering
+      degree: Professional Diploma
+      dates: 2024 cohort
+      place: Online
+      icon: cap
+    - institution: Polytechnic, Nigeria
+      area: Computer Engineering
+      degree: National Diploma
+      dates: '2021'
+      place: Nigeria
+      icon: cap
+    - institution: Lead British International School (LBIS) / Science Academy High School
+      area: High School Diploma and NECO Senior School Certificate
+      degree: ''
+      dates: June 2021
+      place: Nigeria
+      highlights:
+      - 98.17% overall, the highest the school has recorded
+      - 100% in Computer Science every year and A1 in Computer Studies
+      icon: cap
+    Research:
+    - title: Realistic evaluation of ML intrusion detection
+      status: In progress
+      url: https://portfolio.asuleiman.com/SentinelAI/
+    - title: Can LLMs triage static-analysis alerts safely?
+      status: In progress
+    - title: Security of AI-written payment and login code
+      status: In progress
+    - title: Prompt injection against a small tool-using agent
+      status: In progress
+    - title: Static security audit of Nigerian fintech apps
+      status: In progress
+    - title: Reproducibility audit of vulnerability-detection papers
+      status: In progress
+    - title: The impact of artificial intelligence on students' learning experience and academic performance in higher education
+      status: Feb 2026
+      note: AlmaU, Research Design course. Lead author, with four classmates.
+    - title: SDG 7 smart charging for a green campus
+      status: AlmaU
+      note: Research project on clean, affordable energy on campus.
+    Awards:
+    - title: Kazakhstan Government Scholarship
+      date: '2025'
+      summary: BSc Software Engineering at AlmaU.
+    - title: Bertelsmann Next Generation Tech Booster Scholarship, Ethical Hacking
+      awarder: Bertelsmann, powered by Udacity
+      date: '2024'
+      summary: 2024 Challenge recipient.
+    - title: University of Miami merit scholarship
+      date: '2024'
+      summary: For the 2024–2025 academic year. Offered, not taken up.
+    - title: Recognized by the Nigerian Television Authority
+      summary: One of two outstanding SIWES students from my polytechnic.
+    Projects:
+    - name: SentinelAI
+      url: https://portfolio.asuleiman.com/SentinelAI/
+      summary: Flow-level intrusion detection research, built to test detectors on traffic from outside their training data.
+      highlights:
+      - LR, random forest and LightGBM baselines on CSE-CIC-IDS2018, isotonic calibration, thresholds set on validation data only.
+      - C++ packet decoder, PCAP/PCAPNG reader and flow table, fuzzed and built with sanitizers in CI.
+    - name: QazaqShield
+      url: https://portfolio.asuleiman.com/QazaqShield-AI/
+      summary: Phishing and fraud detection in Kazakh, Russian, English and mixed Kazakh-Russian.
+      highlights:
+      - 19 tactic rules mapped to MITRE ATT&CK; caught 293 of 336 scams written after the rules were frozen.
+      - STIX 2.1 export, encrypted storage, deletion after 30 days.
+    - name: QalaAir
+      url: https://portfolio.asuleiman.com/qalaair/
+      summary: PM2.5 forecasts for Almaty one to three days ahead, with 80% conformal intervals.
+      highlights:
+      - Beats persistence by 8.8%, 23.0% and 19.9%.
+      - Refuses to forecast from stale input.
+    - name: WormLab
+      url: https://portfolio.asuleiman.com/wormlab/about/
+      summary: npm worm simulation across 21,637 real packages.
+      highlights:
+      - From chalk, reach drops from 1,423 packages to 25 with all four defences on.
+    - name: AegisEye
+      url: https://aegiseye.asuleiman.com/
+      summary: Access control that weighs face, eye and voice evidence together.
+    - name: Allo
+      url: https://portfolio.asuleiman.com/allo/
+      summary: Free, offline Qur'an recitation and hifz app that follows your recitation word by word.
+    - name: AegisHand AI
+      url: https://portfolio.asuleiman.com/aegishand-ai/
+      summary: Hand-gesture computer control with a three-frame hold, safe mode and an emergency stop.
+    - name: AI VoiceForge
+      url: https://portfolio.asuleiman.com/AI-VoiceForge/
+      summary: Voice assistant with local speech recognition in eight languages, including Hausa, Arabic, Kazakh and Russian.
+    - name: RemindAm
+      url: https://portfolio.asuleiman.com/RemindAm/
+      summary: Credit book for small shops with WhatsApp reminders.
+    Skills:
+    - name: Offensive security
+      keywords:
+      - web, API, network and cloud penetration testing
+      - BOLA/IDOR, SQL injection, auth and IAM flaws
+      - TLS review
+      - phishing simulation
+      - Burp Suite, Metasploit, Nmap, Nessus, OpenVAS
+    - name: AI security
+      keywords:
+      - adversarial ML
+      - prompt injection against tool-using agents
+      - LLM triage of static-analysis alerts
+      - security review of AI-written code
+    - name: Detection & threat intelligence
+      keywords:
+      - flow-level intrusion detection
+      - calibrated classifiers
+      - TreeSHAP
+      - MITRE ATT&CK and Navigator
+      - STIX 2.1
+      - CTI reports
+    - name: Defence & GRC
+      keywords:
+      - vulnerability management, CVSS v3.1
+      - access reviews
+      - incident response
+      - SPF, DKIM, DMARC
+      - NIST CSF, ISO/IEC 27001, PCI DSS, OWASP Top 10, NDPA 2023, CBN guidelines
+    - name: Machine learning & data
+      keywords:
+      - scikit-learn, LightGBM
+      - PyTorch, Hugging Face
+      - CycleGAN, DCGANs
+      - time-series forecasting and conformal intervals
+    - name: Software engineering
+      keywords:
+      - Python (FastAPI, Django)
+      - TypeScript, React, Next.js, Node.js
+      - C++
+      - Dart/Flutter
+      - OAuth2, JWT, MFA
+    - name: Data & infrastructure
+      keywords:
+      - PostgreSQL + PostGIS, MySQL, MongoDB, SQLite
+      - Docker
+      - GitHub Actions
+      - Playwright
+      - AWS S3, Cloudflare R2, Oracle Cloud
+    - name: Networking & field work
+      keywords:
+      - Ethernet, VLAN, IPv4/IPv6, TCP/UDP
+      - FortiGate
+      - broadcast equipment and live streaming
+      - KoboCollect
+    Certificates:
+    - name: 'Fortinet Certified Associate: FortiGate 7.6 Operator; NSE 3'
+      issuer: Fortinet
+    - name: Ethical Hacker
+      issuer: Cisco Networking Academy
+    - name: API Security Fundamentals '25
+      issuer: APIsec University
+    - name: 'LFD121: Developing Secure Software'
+      issuer: The Linux Foundation
+    - name: Advanced Cyber Threat Intelligence Writing
+      issuer: AttackIQ
+    - name: Foundations of Cybersecurity; Technical Support Fundamentals
+      issuer: Google
+    - name: Information Security
+      issuer: freeCodeCamp
+    - name: RIPE 101
+      issuer: RIPE NCC
+    - name: Computer Vision
+      issuer: WorldQuant University
+    - name: Computer Vision Hands-on with PyTorch
+      issuer: Cognitive Class / IBM Skills Network
+    - name: Image Processing and Generative Models
+      issuer: Cognitive Class
+    - name: Time Series Analysis
+      issuer: openHPI, Hasso Plattner Institute
+    - name: Machine Learning, Data Analysis and Scientific Computing with Python
+      issuer: freeCodeCamp
+    - name: Career Essentials in Generative AI
+      issuer: Microsoft and LinkedIn
+    - name: 'Mathematics for Machine Learning: Linear Algebra'
+      issuer: Imperial College London
+    - name: Linear Algebra for Machine Learning and Data Science
+      issuer: DeepLearning.AI
+    - name: Essential Linear Algebra for Data Science
+      issuer: University of Colorado Boulder
+    - name: Linear Algebra for Data Science Using Python
+      issuer: Howard University
+    - name: Oracle Cloud Infrastructure Architect Associate
+      issuer: Oracle
+    - name: Cloud, Rovo and JSM with AI Fundamentals
+      issuer: Atlassian
+    - name: AI and Digital Transformation in Government
+      issuer: Saïd Business School, University of Oxford
+    - name: Internet Governance, Online Trust and Safety, and four more courses
+      issuer: Internet Society
+    - name: Writing in the Sciences
+      issuer: Stanford Online
+    - name: How to Write and Review a Methods Article
+      issuer: Elsevier Researcher Academy
+    - name: Writing in English at University
+      issuer: Lund University
+    - name: 3MTT, Three Million Technical Talent (2023 cohort, and the WorldQuant track)
+      issuer: null
+    - name: Recognize Leadership in Others
+      issuer: Grovo / NonprofitReady
+    Leadership and Teaching:
+    - bullet: Ran on-site AI training for the Tremor Track group, part of the collaboration between AlmaU and Lehigh University (Bethlehem, Pennsylvania, USA).
+    - bullet: Team leader for a group of engineering students at my polytechnic.
+    - bullet: 'Head Boy, Science Academy High School: top student leader on the prefect body. Led the prefects for labour, social, health and library duties and reported to the principal, vice-principal and staff.'
+    - bullet: 'Primary school: class monitor from Primary 1, Timekeeper Prefect in Primary 5 and Head Boy in Primary 6.'
+    - bullet: Teach Qur'an recitation, tajweed, Islamic studies and Arabic.
+    - bullet: Head the international students' group at AlmaU.
+    Qur'an and Hadith:
+    - bullet: 'Hafiz: memorized the whole Qur''an at a young age. My hifz is certified and recognized internationally.'
+    - bullet: Memorized thousands of authentic hadith.
+    Languages:
+    - language: English
+      fluency: Native
+    - language: Arabic
+      fluency: Native
+    - language: Hausa
+      fluency: Native
+    - language: Kazakh
+      fluency: A2/B1
+    - language: Russian
+      fluency: A2/B1

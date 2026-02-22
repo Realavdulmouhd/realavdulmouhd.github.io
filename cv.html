@@ -1,0 +1,178 @@
+---
+layout: default
+permalink: /cv/
+title: cv
+nav: true
+nav_order: 6
+description: The web version of my CV, with the full PDF to download.
+---
+{% assign cv = site.data.cv.cv %}
+{% assign s = cv.sections %}
+{% assign pdf = '/assets/pdf/Abdulrahman_Suleiman_CV.pdf' | relative_url %}
+
+<div class="cvx">
+  <div class="cvx-main">
+
+    <section class="cvx-card" id="summary">
+      <h1 class="cvx-h1">Curriculum Vitae</h1>
+      <dl class="cvx-facts">
+        <dt>Position</dt><dd>{{ cv.position_line }}</dd>
+        <dt>Institution</dt><dd>{{ cv.institution }}</dd>
+        <dt>Location</dt><dd>{{ cv.address.city }}, {{ cv.address.region }}</dd>
+        <dt>Email</dt><dd><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></dd>
+        <dt>Website</dt><dd><a href="{{ cv.website }}">{{ cv.website | remove: 'https://' }}</a></dd>
+        <dt>ORCID</dt><dd><a href="https://orcid.org/{{ cv.orcid }}">{{ cv.orcid }}</a></dd>
+        <dt>Summary</dt><dd>{{ cv.summary }}</dd>
+      </dl>
+      <p class="cvx-note">This is the web version of my CV. The PDF has everything, on five pages.</p>
+      <div class="cvx-actions">
+        <a class="cvx-btn" href="{{ pdf }}" download>{% include cv-icon.liquid name='download' %}Download CV (PDF)</a>
+        <span class="cvx-muted">Last updated {{ cv.updated }}</span>
+      </div>
+    </section>
+
+    <section class="cvx-card" id="experience">
+      <h2 class="cvx-h2">Experience</h2>
+      <ul class="cvx-list">
+      {% for e in s.Experience %}
+        <li class="cvx-item">
+          <span class="cvx-mark">{% include cv-icon.liquid name=e.icon %}</span>
+          <div class="cvx-body">
+            <div class="cvx-row"><h3>{{ e.position }}</h3><span class="cvx-date">{{ e.dates }}</span></div>
+            <p class="cvx-org">{{ e.company }}{% if e.place != '' %} · {{ e.place }}{% endif %}</p>
+            {% if e.summary %}<p class="cvx-sum">{{ e.summary }}</p>{% endif %}
+            <ul class="cvx-points">{% for h in e.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+
+    <section class="cvx-card" id="education">
+      <h2 class="cvx-h2">Education</h2>
+      <ul class="cvx-list">
+      {% for e in s.Education %}
+        <li class="cvx-item">
+          <span class="cvx-mark">{% include cv-icon.liquid name='cap' %}</span>
+          <div class="cvx-body">
+            <div class="cvx-row"><h3>{% if e.degree != '' %}{{ e.degree }} {% endif %}{{ e.area }}</h3><span class="cvx-date">{{ e.dates }}</span></div>
+            <p class="cvx-org">{{ e.institution }} · {{ e.place }}</p>
+            {% if e.highlights %}<ul class="cvx-points">{% for h in e.highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+
+    <section class="cvx-card" id="research">
+      <h2 class="cvx-h2">Research</h2>
+      <ul class="cvx-list">
+      {% for r in s.Research %}
+        <li class="cvx-item">
+          <span class="cvx-mark">{% include cv-icon.liquid name='doc' %}</span>
+          <div class="cvx-body">
+            <div class="cvx-row"><h3>{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h3><span class="cvx-date">{{ r.status }}</span></div>
+            {% if r.note %}<p class="cvx-org">{{ r.note }}</p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+      <p class="cvx-more"><a href="{{ '/publications/' | relative_url }}">All research, with summaries →</a></p>
+    </section>
+
+    <section class="cvx-card" id="projects">
+      <h2 class="cvx-h2">Projects</h2>
+      <ul class="cvx-list">
+      {% for p in s.Projects %}
+        <li class="cvx-item">
+          <span class="cvx-mark">{% include cv-icon.liquid name='box' %}</span>
+          <div class="cvx-body">
+            <div class="cvx-row"><h3><a href="{{ p.url }}">{{ p.name }}</a></h3></div>
+            <p class="cvx-org">{{ p.summary }}</p>
+            {% if p.highlights %}<ul class="cvx-points">{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+
+    <section class="cvx-card" id="awards">
+      <h2 class="cvx-h2">Scholarships &amp; Awards</h2>
+      <ul class="cvx-list">
+      {% for a in s.Awards %}
+        <li class="cvx-item">
+          <span class="cvx-mark">{% include cv-icon.liquid name='award' %}</span>
+          <div class="cvx-body">
+            <div class="cvx-row"><h3>{{ a.title }}</h3>{% if a.date %}<span class="cvx-date">{{ a.date }}</span>{% endif %}</div>
+            <p class="cvx-org">{% if a.awarder %}{{ a.awarder }}. {% endif %}{{ a.summary }}</p>
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+    </section>
+
+    <section class="cvx-card" id="skills">
+      <h2 class="cvx-h2">Skills</h2>
+      <dl class="cvx-facts cvx-skills">
+      {% for k in s.Skills %}<dt>{{ k.name }}</dt><dd>{{ k.keywords | join: ', ' }}</dd>{% endfor %}
+      </dl>
+    </section>
+
+    <section class="cvx-card" id="certificates">
+      <h2 class="cvx-h2">Certificates</h2>
+      <ul class="cvx-plain">
+      {% for c in s.Certificates %}<li><span>{{ c.name }}</span>{% if c.issuer %}<span class="cvx-muted">{{ c.issuer }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="cvx-card" id="leadership">
+      <h2 class="cvx-h2">Leadership &amp; Teaching</h2>
+      <ul class="cvx-points cvx-points-lg">{% for b in s['Leadership and Teaching'] %}<li>{{ b.bullet }}</li>{% endfor %}</ul>
+    </section>
+
+    <section class="cvx-card" id="quran">
+      <h2 class="cvx-h2">Qur'an &amp; Hadith</h2>
+      <ul class="cvx-points cvx-points-lg">{% for b in s["Qur'an and Hadith"] %}<li>{{ b.bullet }}</li>{% endfor %}</ul>
+    </section>
+
+    <section class="cvx-card" id="languages">
+      <h2 class="cvx-h2">Languages</h2>
+      <dl class="cvx-facts">
+      {% for l in s.Languages %}<dt>{{ l.language }}</dt><dd>{{ l.fluency }}</dd>{% endfor %}
+      </dl>
+    </section>
+
+  </div>
+
+  <nav class="cvx-toc" aria-label="CV sections">
+    <p>Sections</p>
+    <a href="#summary">Summary</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#awards">Awards</a>
+    <a href="#skills">Skills</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#quran">Qur'an &amp; Hadith</a>
+    <a href="#languages">Languages</a>
+  </nav>
+</div>
+
+<script>
+  // light up the section you are reading in the side list
+  (function () {
+    var links = document.querySelectorAll(".cvx-toc a");
+    var byId = {};
+    links.forEach(function (a) { byId[a.hash.slice(1)] = a; });
+    var watch = new IntersectionObserver(function (seen) {
+      seen.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute("aria-current"); });
+        if (byId[e.target.id]) byId[e.target.id].setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll(".cvx-card[id]").forEach(function (c) { watch.observe(c); });
+  })();
+</script>

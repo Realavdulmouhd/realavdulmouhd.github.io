@@ -1,0 +1,73 @@
+---
+layout: default
+permalink: /contact/
+title: contact
+nav: true
+nav_order: 7
+description: Email me or send a message from this page.
+---
+<div class="gx">
+  <header class="gx-hero">
+    <h1 class="gx-title">Get in Touch</h1>
+  </header>
+
+  <div class="gx-grid">
+    <div class="gx-text">
+      <p>Email me or use the form.</p>
+      <p class="gx-mail">
+        <a href="mailto:abdul@asuleiman.com" id="gx-address">abdul@asuleiman.com</a>
+        <button type="button" class="gx-copy" data-copy="abdul@asuleiman.com">Copy email</button>
+      </p>
+      <p>If it's security work, tell me what you need tested and roughly when. For research, send me the question and what you've tried so far. For a talk or an event, send the topic, the audience and a date.</p>
+      <p>I'm in Almaty, UTC+5, and I read everything that comes in.</p>
+    </div>
+
+    <form class="gx-form" id="gx-form" action="mailto:abdul@asuleiman.com" method="post" enctype="text/plain">
+      <div class="gx-pair">
+        <label class="gx-field"><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+        <label class="gx-field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      </div>
+      <label class="gx-field gx-select"><span>Subject</span>
+        <select name="subject" required>
+          <option value="" selected disabled>Select a subject</option>
+          <option>Research collaboration</option>
+          <option>Security testing or a pentest</option>
+          <option>Job or internship</option>
+          <option>Talk, panel or event invitation</option>
+          <option>Question about one of my projects</option>
+          <option>General question</option>
+        </select>
+      </label>
+      <label class="gx-field"><span>Message</span><textarea name="message" rows="5" placeholder="What's on your mind?" required></textarea></label>
+      <button class="gx-send" type="submit">Send message</button>
+      <p class="gx-status" id="gx-status" role="status" aria-live="polite"></p>
+      <p class="gx-alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/realavdulmouhd-abdulrahman-suleiman">Message me there.</a></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // copy my address, and say so
+    var copy = document.querySelector(".gx-copy");
+    copy.addEventListener("click", function () {
+      var done = function () {
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy email"; }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(copy.dataset.copy).then(done);
+      else { var r = document.createRange(); r.selectNode(document.getElementById("gx-address")); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); done(); }
+    });
+
+    // the form has no server behind it: it opens your email app with the message filled in
+    var form = document.getElementById("gx-form");
+    var status = document.getElementById("gx-status");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = form.elements;
+      var body = f.message.value + "\n\n" + f.name.value + "\n" + f.email.value;
+      location.href = "mailto:abdul@asuleiman.com?subject=" + encodeURIComponent(f.subject.value + " (from " + f.name.value + ")") + "&body=" + encodeURIComponent(body);
+      status.textContent = "Your email app should open with the message ready to send. If nothing opens, write to abdul@asuleiman.com.";
+    });
+  })();
+</script>
