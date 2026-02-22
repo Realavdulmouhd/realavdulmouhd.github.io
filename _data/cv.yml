@@ -122,7 +122,7 @@ cv:
       - 'Overall grade: 98.17% – the best ever achieved at the school.'
       - 100% in Computer Science each year and A1 in Computer Studies.
       icon: cap
-        Research:
+    Research:
     - title: Realistic assessment of ML-based intrusion detection
       status: In progress
       url: https://portfolio.asuleiman.com/SentinelAI/
