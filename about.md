@@ -47,7 +47,7 @@ I am native in English, Arabic and Hausa. and I'm currently learning others lang
 
 - **Research:** [what I'm working on]({{ '/publications/' | relative_url }})
 - **Projects:** [what I've built]({{ '/projects/' | relative_url }})
-- **CV:** [read it here]({{ '/cv/' | relative_url }}) or [download the PDF]({{ '/assets/pdf/Abdulrahman_Suleiman_CV.pdf' | relative_url }})
+- **CV:** [read it here]({{ '/cv/' | relative_url }}) or [download the PDF]({{ '/assets/pdf/Abdulrahman_Suleiman_CV.pdf?v=2026-12-31' | relative_url }})
 - **GitHub:** [Realavdulmouhd](https://github.com/Realavdulmouhd)
 - **ORCID:** [0009-0008-8213-2555](https://orcid.org/0009-0008-8213-2555)
 - **LinkedIn:** [Abdulrahman Suleiman](https://www.linkedin.com/in/realavdulmouhd-abdulrahman-suleiman)
@@ -55,4 +55,4 @@ I am native in English, Arabic and Hausa. and I'm currently learning others lang
 
 ### Contact
 
-Research, security work or a role on your team: write to [abdul@asuleiman.com](mailto:abdul@asuleiman.com) or use the [contact page]({{ '/contact/' | relative_url }}). I'm in Almaty, UTC+5.
+Research, security work or a role on your team: write to [abdul@asuleiman.com](mailto:abdul@asuleiman.com) or use the [contact page]({{ '/contact/' | relative_url }}). I'm based abroad, and I read everything that comes in.
